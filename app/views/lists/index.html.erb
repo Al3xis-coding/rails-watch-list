@@ -1,0 +1,25 @@
+<div class="page">
+  <div class="container container-narrow">
+
+    <div class="hero">
+      <div>
+        <h1 class="hero__title">My Lists</h1>
+        <p class="hero__subtitle">Organise your movies beautifully</p>
+      </div>
+
+      <%= link_to "Create List", new_list_path, class: "btnx btnx--primary" %>
+    </div>
+
+    <div class="grid grid--lists">
+      <% @lists.each do |list| %>
+        <%= link_to list_path(list), class: "cardx" do %>
+          <div class="cardx__body">
+            <h3 class="cardx__title"><%= list.name %></h3>
+            <p class="cardx__meta"><%= list.bookmarks.count %> movies</p>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+  </div>
+</div>

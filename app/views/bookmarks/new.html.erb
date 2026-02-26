@@ -1,0 +1,28 @@
+<div class="page">
+  <div class="container container-narrow">
+
+    <div class="hero">
+      <h1 class="hero__title">Add movie to <%= @list.name %></h1>
+      <%= link_to "Back", list_path(@list), class: "btnx btnx--ghost" %>
+    </div>
+
+    <div class="form-card">
+      <%= form_with model: [@list, @bookmark] do |f| %>
+
+        <div class="mb-3">
+          <%= f.label :movie_id %>
+          <%= f.collection_select :movie_id, @movies, :id, :title, {}, class: "form-select" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :comment %>
+          <%= f.text_area :comment, class: "form-control" %>
+        </div>
+
+        <%= f.submit "Add Movie", class: "btnx btnx--primary" %>
+
+      <% end %>
+    </div>
+
+  </div>
+</div>

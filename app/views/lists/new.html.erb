@@ -1,0 +1,21 @@
+<div class="page">
+  <div class="container container-narrow">
+
+    <div class="hero">
+      <h1 class="hero__title">Create a new list</h1>
+      <%= link_to "Back", lists_path, class: "btnx btnx--ghost" %>
+    </div>
+
+    <div class="form-card">
+      <%= form_with model: @list do |f| %>
+        <div class="mb-3">
+          <%= f.label :name %>
+          <%= f.text_field :name, class: "form-control" %>
+        </div>
+
+        <%= f.submit "Create List", class: "btnx btnx--primary" %>
+      <% end %>
+    </div>
+
+  </div>
+</div>
